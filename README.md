@@ -158,11 +158,11 @@ Values above are illustrative placeholders, not a real record.
 
 ### How are agents and their stats built?
 
-The Actor walks the live listings for your locations (or URLs) across the buy, rent and sold channels and assembles one record per agent and per agency from the people marketing those properties. Counts, median sold price and active suburbs are computed from the listings scanned in that run — so a higher **Max pages per search** gives richer stats in large suburbs.
+The Actor walks the live listings for your locations (or URLs) across the buy, rent and sold channels and assembles one record per agent and per agency from the people marketing those properties. Results are saved **as each location (or URL) finishes**, so rows appear in the dataset within seconds and keep arriving while the run goes on — a stopped or interrupted run keeps everything saved so far. Each agent and agency is returned (and charged) **once per run**, the first time they appear; their counts, median sold price and active suburbs come from the listings scanned in that location (or URL). A higher **Max pages per search** gives richer stats in large suburbs.
 
 ### Are the stats a full census?
 
-No — a sample. Stats describe **the listings scanned in that run**. Each search is scanned up to **Max pages per search** (100 listings per page), and realestate.com.au serves at most 2,000 results per search, so a single nationwide URL sees only a slice; an agency with dozens of offices may appear with a handful. The run log warns whenever a search stops before its last result. For broad coverage, use location mode with many suburbs (each suburb × listing type is its own search), or paste many narrower URLs.
+No — a sample. Stats describe **the listings scanned in the location (or URL) where the agent was first found in that run** — an agent active in several of your suburbs shows the stats of the first one. Each search is scanned up to **Max pages per search** (100 listings per page), and realestate.com.au serves at most 2,000 results per search, so a single nationwide URL sees only a slice; an agency with dozens of offices may appear with a handful. The run log warns whenever a search stops before its last result. For broad coverage, use location mode with many suburbs (each suburb × listing type is its own search), or paste many narrower URLs.
 
 ### Why don't agent totals add up to agency totals?
 
